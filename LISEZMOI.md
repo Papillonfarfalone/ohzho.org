@@ -1,15 +1,16 @@
 # ohzho.org
 
-Site de l’association OHZHO, sur la trame de gucat.co (même structure, palette propre),
-publié par GitHub Pages ; domaine et DNS chez OVH.
+Site de l’association OHZHO (Greenmind.eco en tête, branche art en retrait), en français et en anglais,
+sur la trame de gucat.co (même structure, palette propre), publié par GitHub Pages ; domaine et DNS chez OVH.
 
 ## Organisation du dépôt
 
 | Dossier / fichier | Rôle |
 |---|---|
-| `source/` | Le texte des pages publiques (accueil, association, recherche, mentions légales, 404) |
+| `source/fr/`, `source/en/` | Le texte des pages, en français et en anglais (accueil, greenmind, art, association, mentions légales) |
+| `source/404.html` | La page d’erreur, bilingue |
 | `source/documents-partenaires.csv` | La liste des documents partenaires hébergés sur Google Drive |
-| `construire.py` | Assemble les pages (en-tête, menu, pied de page) et la page partenaires |
+| `construire.py` | Assemble les pages (en-tête, menu, pied de page, sélecteur FR/EN) et la page partenaires dans les deux langues |
 | `docs/` | **Le site publié** par GitHub Pages |
 | `docs/partenaires/documents/` | PDF partenaires sans caractère sensible (publics de fait) |
 
