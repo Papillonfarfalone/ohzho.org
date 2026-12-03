@@ -278,3 +278,25 @@ figcaption{font-size:13px;color:var(--on-ink-muted)}
 .utility .lang a{color:var(--on-ink-muted)}
 .utility .lang a:hover{color:#fff}
 @media (max-width:860px){.split-sm{grid-template-columns:1fr}.gm-head img{width:64px}}
+/* Greenmind : logo dans le menu, mission, services, programmes */
+.nav-ico{width:22px;height:22px;margin-right:8px;flex:none}
+.door-logo{display:block;margin-bottom:4px}
+.door-logo img{width:72px;height:auto}
+.gm-title{display:flex;align-items:center;gap:24px}
+.gm-title img{width:96px;height:auto;flex:none;background:#fff;border-radius:50%;padding:4px}
+.big-txt{font-size:21px;line-height:1.45;color:var(--ink);font-weight:300}
+.values{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-top:1px solid var(--rule);padding-top:24px}
+.values li{display:flex;flex-direction:column;gap:4px}
+.values b{color:var(--ink);font-size:18px}
+.values span{color:var(--muted);font-size:15px}
+.cols-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px}
+.cols-4 .pillar h3{font-size:22px}
+.cols-4 .pillar .num{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.field .who{font-size:13px;color:var(--ink);border-top:1px dashed var(--rule);padding-top:10px;margin-top:4px;line-height:1.45}
+.distinct{margin-top:48px;padding-top:32px;border-top:1px solid var(--rule)}
+.distinct h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.distinct p{color:var(--text);font-size:15px}
+.programs{margin-top:56px;background:var(--stone);border-top:3px solid var(--accent);padding:28px}
+.programs ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.programs b{color:var(--ink)}
+@media (max-width:860px){.gm-title{flex-direction:column;align-items:flex-start;gap:12px}.gm-title img{width:64px}.door-logo{display:none}}

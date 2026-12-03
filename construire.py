@@ -26,7 +26,7 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "2"
+VERSION = "3"
 
 # clé : (chemin fr, chemin en, porte active)
 PAGES = {
@@ -66,14 +66,14 @@ T = {
         "contact": "Contact", "menu": "Menu", "other": ("EN", "English version"),
         "doors": {
             "greenmind": ("Greenmind.eco", "Recherche et transition : veille des brevets, des publications et des appels à projets.",
-                          [("greenmind#vision", "La vision"), ("greenmind#champs", "Champs de recherche"), ("greenmind#methode", "Notre méthode"), ("greenmind#actions", "Actions")]),
+                          [("greenmind#mission", "Mission et valeurs"), ("greenmind#champs", "Champs de recherche"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode"), ("greenmind#actions", "Actions et programmes")]),
             "association": ("L’association", "Une association loi 1901, deux branches : Greenmind.eco et l’art.",
                             [("association", "Objet et gouvernance"), ("art", "Art et Hózhó"), ("mentions", "Mentions légales")]),
             "partenaires": ("Partenaires", "Les comptes rendus et documents partagés avec les partenaires associés.",
                             [("partenaires", "Accéder aux documents"), ("association#partenaires", "Devenir partenaire")]),
         },
         "pf": ("Un projet de recherche, un territoire, un partenariat ?", "Nous écrire →", "Prise%20de%20contact"),
-        "foot": [("Greenmind.eco", [("greenmind", "Vision et champs"), ("greenmind#methode", "Notre méthode")]),
+        "foot": [("Greenmind.eco", [("greenmind#mission", "Mission et valeurs"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode")]),
                  ("L’association", [("association", "Objet et gouvernance"), ("art", "Art et Hózhó")]),
                  ("Partenaires", [("partenaires", "Documents partagés")])],
         "legal": "OHZHO — association régie par la loi du 1er juillet 1901", "mentions": "Mentions légales",
@@ -98,14 +98,14 @@ T = {
         "contact": "Contact", "menu": "Menu", "other": ("FR", "Version française"),
         "doors": {
             "greenmind": ("Greenmind.eco", "Research and transition: monitoring patents, publications and calls for projects.",
-                          [("greenmind#vision", "Our vision"), ("greenmind#champs", "Research fields"), ("greenmind#methode", "Our method"), ("greenmind#actions", "Actions")]),
+                          [("greenmind#mission", "Mission and values"), ("greenmind#champs", "Research fields"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method"), ("greenmind#actions", "Actions and programmes")]),
             "association": ("The association", "A French non-profit association with two branches: Greenmind.eco and art.",
                             [("association", "Purpose and governance"), ("art", "Art and Hózhó"), ("mentions", "Legal notice")]),
             "partenaires": ("Partners", "Reports and working documents shared with associated partners.",
                             [("partenaires", "Open the documents"), ("association#partenaires", "Become a partner")]),
         },
         "pf": ("A research project, a territory, a partnership?", "Write to us →", "Contact"),
-        "foot": [("Greenmind.eco", [("greenmind", "Vision and fields"), ("greenmind#methode", "Our method")]),
+        "foot": [("Greenmind.eco", [("greenmind#mission", "Mission and values"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method")]),
                  ("The association", [("association", "Purpose and governance"), ("art", "Art and Hózhó")]),
                  ("Partners", [("partenaires", "Shared documents")])],
         "legal": "OHZHO — non-profit association under the French law of 1 July 1901", "mentions": "Legal notice",
@@ -151,14 +151,16 @@ def gabarit(lang, cle, corps, noindex=False):
     porte = PAGES[cle][2]
     robots = '\n<meta name="robots" content="noindex, nofollow">' if noindex else ""
     cur = ' aria-current="page"'
+    gm_ico = f'<img class="nav-ico" src="{p}assets/img/greenmind.png" alt="" width="22" height="22">'
     nav = "".join(
         f'<a class="top-link" href="{url(k)}" data-door="{k}" aria-haspopup="true" aria-expanded="false" aria-controls="portes"'
-        f'{cur if porte == k else ""}>{e(lbl)}</a>' for k, lbl in t["nav"])
+        f'{cur if porte == k else ""}>{gm_ico if k == "greenmind" else ""}{e(lbl)}</a>' for k, lbl in t["nav"])
     doors = ""
     for n, (k, _) in enumerate(t["nav"], 1):
         h, d, links = t["doors"][k]
         lis = "".join(f'<li><a href="{url(r)}">{e(l)}</a></li>' for r, l in links)
-        doors += (f'<section class="door" data-door="{k}"><p class="door-num">0{n}</p>'
+        logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>' if k == "greenmind" else ""
+        doors += (f'<section class="door" data-door="{k}">{logo}<p class="door-num">0{n}</p>'
                   f'<h2 class="door-title"><a href="{url(k)}">{e(h)} <span aria-hidden="true">→</span></a></h2>'
                   f'<p class="door-desc">{e(d)}</p><ul>{lis}</ul></section>')
     foot = "".join(f'<div><b>{e(h)}</b>' + "".join(f'<a href="{url(r)}">{e(l)}</a>' for r, l in L) + "</div>" for h, L in t["foot"])
