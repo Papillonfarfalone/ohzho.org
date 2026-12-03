@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construit le site ohzho.org dans le dossier site/.
+"""Construit le site ohzho.org dans le dossier docs/ (publié par GitHub Pages).
 
 Usage : python3 construire.py
 
@@ -9,6 +9,11 @@ Usage : python3 construire.py
       AAAA-MM-JJ_categorie_titre-du-document.pdf
   categorie : compte-rendu, planning, reseau, finances, conventions, autre
   ex. 2026-12-07_compte-rendu_Semaine-49.pdf
+  Ce dossier est public : n'y mettre que des documents sans caractère sensible.
+- Les documents restreints restent sur Google Drive, partagés par email avec
+  chaque partenaire ; on les référence dans source/documents-partenaires.csv :
+      date;categorie;titre;lien
+      2026-12-07;compte-rendu;Semaine 49;https://drive.google.com/file/d/…/view
   Les accents sont permis dans le titre (Réseau-et-compétences) ; « d-intention »
   devient « d’intention ».
 """
@@ -19,9 +24,10 @@ import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.join(ICI, "site")
+SITE = os.path.join(ICI, "docs")
 SOURCE = os.path.join(ICI, "source")
 DOCS = os.path.join(SITE, "partenaires", "documents")
+CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://ohzho.org"
 CONTACT = "contact@ohzho.org"
 VERSION = "1"
@@ -187,8 +193,31 @@ def documents():
     return out
 
 
+def documents_drive():
+    out = []
+    if not os.path.exists(CSV):
+        return out
+    import csv
+    with open(CSV, encoding="utf-8") as f:
+        for n, row in enumerate(csv.reader(f, delimiter=";"), 1):
+            if not row or row[0].strip().startswith("#") or row[0].strip().lower() == "date":
+                continue
+            try:
+                d = dt.date.fromisoformat(row[0].strip())
+                cat, titre, lien = row[1].strip().lower(), row[2].strip(), row[3].strip()
+            except (ValueError, IndexError):
+                print(f"  ! ligne {n} illisible dans documents-partenaires.csv", file=sys.stderr)
+                continue
+            if not lien.startswith("https://"):
+                print(f"  ! ligne {n} : le lien doit commencer par https://", file=sys.stderr)
+                continue
+            out.append({"lien": lien, "date": d, "cat": cat if cat in CAT else "autre",
+                        "titre": titre, "taille": "Google Drive · accès par email"})
+    return out
+
+
 def page_partenaires():
-    docs = documents()
+    docs = documents() + documents_drive()
     auj = dt.date.today()
     dernier = max((d["date"] for d in docs), default=None)
     blocs = []
@@ -199,8 +228,10 @@ def page_partenaires():
         items = ""
         for d in L:
             neuf = '<em class="nb">nouveau</em>' if (auj - d["date"]).days <= 7 else ""
-            items += (f'<li><a href="./documents/{e(d["nom"])}" target="_blank" rel="noopener">'
-                      f'<span class="d">{date_fr(d["date"])}</span><span class="t">{e(d["titre"])}{neuf}<small>PDF · {d["taille"]}</small></span>'
+            href = d["lien"] if "lien" in d else "./documents/" + d["nom"]
+            info = d["taille"] if "lien" in d else "PDF · " + d["taille"]
+            items += (f'<li><a href="{e(href)}" target="_blank" rel="noopener">'
+                      f'<span class="d">{date_fr(d["date"])}</span><span class="t">{e(d["titre"])}{neuf}<small>{e(info)}</small></span>'
                       f'<span class="o">Ouvrir ↗</span></a></li>')
         hint = f'<p class="hint">{aide}</p>' if aide else ""
         blocs.append(f'<div class="docs-group"><h2>{titre}</h2>{hint}<ul class="docs">{items}</ul></div>')
@@ -208,14 +239,14 @@ def page_partenaires():
     corps = f"""<section class="page-hero">
   <div class="wrap">
     <p class="crumbs"><a href="{{P}}">Accueil</a> · <a href="./">Espace partenaires</a></p>
-    <p class="eyebrow">Accès réservé</p>
+    <p class="eyebrow">Partenaires associés</p>
     <h1>Espace partenaires</h1>
     <p class="lead">Les comptes rendus d’activité et les documents de travail partagés avec les partenaires associés d’OHZHO.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="restricted"><span class="lock"><b>Diffusion restreinte</b></span><span>Ces documents sont réservés aux partenaires associés. Merci de ne pas les transmettre.</span><span>{"Dernier dépôt : " + date_fr(dernier) if dernier else ""}</span></div>
+    <div class="restricted"><span class="lock"><b>Accès par email</b></span><span>Les documents marqués « Google Drive » s’ouvrent avec l’adresse email que nous avons autorisée pour vous.</span><span>{"Dernier dépôt : " + date_fr(dernier) if dernier else ""}</span></div>
     {liste}
     <p class="disclaimer">Une question sur un document, un accès à ajouter pour un membre de votre structure ? Écrivez à <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
   </div>
@@ -233,7 +264,7 @@ def main():
     n = page_partenaires()
     plan = "".join(f"<url><loc>{DOMAINE}/{c}</loc></url>" for c, *_ in PAGES)
     ecrire("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{plan}</urlset>\n')
-    print(f"Site construit dans site/ — {len(PAGES)} pages publiques, espace partenaires : {n} document(s).")
+    print(f"Site construit dans docs/ — {len(PAGES)} pages publiques, espace partenaires : {n} document(s).")
 
 
 if __name__ == "__main__":

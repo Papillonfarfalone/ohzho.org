@@ -1,0 +1,4 @@
+# Documents restreints, hébergés sur Google Drive et partagés par email avec chaque partenaire.
+# Une ligne par document : date (AAAA-MM-JJ);catégorie;titre;lien de partage Drive
+# Catégories : compte-rendu, planning, reseau, finances, conventions, autre
+date;categorie;titre;lien
