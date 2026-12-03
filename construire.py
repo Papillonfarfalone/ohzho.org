@@ -61,7 +61,7 @@ META = {
 
 T = {
     "fr": {
-        "skip": "Aller au contenu", "partners": "Espace partenaires", "home": "OHZHO — accueil",
+        "skip": "Aller au contenu", "quick": "Accès rapides", "partners": "Espace partenaires", "home": "OHZHO — accueil",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "L’association"), ("partenaires", "Partenaires")],
         "contact": "Contact", "menu": "Menu", "other": ("EN", "English version"),
         "credit": "Peinture de &gt;|&lt; Papillon (détail)",
@@ -94,7 +94,7 @@ T = {
         "mois": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
     },
     "en": {
-        "skip": "Skip to content", "partners": "Partner area", "home": "OHZHO — home",
+        "skip": "Skip to content", "quick": "Quick links", "partners": "Partner area", "home": "OHZHO — home",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "The association"), ("partenaires", "Partners")],
         "contact": "Contact", "menu": "Menu", "other": ("FR", "Version française"),
         "credit": "Painting by &gt;|&lt; Papillon (detail)",
@@ -192,7 +192,7 @@ def gabarit(lang, cle, corps, noindex=False):
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
-<div class="utility" aria-label="Accès rapides">
+<div class="utility" aria-label="{t["quick"]}">
   <div class="wrap">
     <a class="lock" href="{url("partenaires")}">{t["partners"]}</a>
     <a href="mailto:{CONTACT}">{CONTACT}</a>
