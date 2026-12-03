@@ -302,3 +302,9 @@ figcaption{font-size:13px;color:var(--on-ink-muted)}
 @media (max-width:860px){.gm-title{flex-direction:column;align-items:flex-start;gap:12px}.gm-title img{width:64px}.door-logo{display:none}}
 .door-credit{font-size:11px;color:var(--muted);margin-top:-4px}
 .door-img img{object-position:50% 50%}
+/* Page Art : texte + œuvre */
+.art-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start}
+.art-fig{align-items:stretch;gap:10px}
+.art-fig img{max-width:100%;width:100%;box-shadow:0 18px 40px rgba(22,24,29,.18)}
+.art-fig figcaption{color:var(--muted);text-align:left}
+@media (max-width:860px){.art-split{grid-template-columns:1fr;gap:40px}}

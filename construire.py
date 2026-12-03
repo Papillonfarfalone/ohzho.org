@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Construit le site ohzho.org (français et anglais) dans docs/, publié par GitHub Pages.
+"""Construit le site ohzho.org (français, anglais, italien) dans docs/, publié par GitHub Pages.
 
 Usage : python3 construire.py
 
-- Pages publiques : fragments dans source/fr/ et source/en/.
+- Pages publiques : fragments dans source/fr/, source/en/ et source/it/.
 - Documents partenaires :
   * restreints : sur Google Drive, partagés par email ; une ligne par document dans
     source/documents-partenaires.csv  →  date;categorie;titre;lien
@@ -26,16 +26,17 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "5"
+VERSION = "6"
 
-# clé : (chemin fr, chemin en, porte active)
+LANGS = ("fr", "en", "it")
+# clé : chemins par langue et porte active du menu
 PAGES = {
-    "accueil": ("", "en/", None),
-    "greenmind": ("greenmind/", "en/greenmind/", "greenmind"),
-    "art": ("art/", "en/art/", "association"),
-    "association": ("association/", "en/association/", "association"),
-    "mentions": ("mentions-legales/", "en/legal-notice/", "association"),
-    "partenaires": ("partenaires/", "en/partners/", "partenaires"),
+    "accueil": {"fr": "", "en": "en/", "it": "it/", "porte": None},
+    "greenmind": {"fr": "greenmind/", "en": "en/greenmind/", "it": "it/greenmind/", "porte": "greenmind"},
+    "art": {"fr": "art/", "en": "en/art/", "it": "it/arte/", "porte": "association"},
+    "association": {"fr": "association/", "en": "en/association/", "it": "it/associazione/", "porte": "association"},
+    "mentions": {"fr": "mentions-legales/", "en": "en/legal-notice/", "it": "it/note-legali/", "porte": "association"},
+    "partenaires": {"fr": "partenaires/", "en": "en/partners/", "it": "it/partner/", "porte": "partenaires"},
 }
 
 META = {
@@ -57,13 +58,22 @@ META = {
         "mentions": ("Legal notice — OHZHO", "Legal notice of the ohzho.org website."),
         "partenaires": ("Partner area — OHZHO", "Documents shared with OHZHO’s associated partners."),
     },
+    "it": {
+        "accueil": ("OHZHO — Greenmind.eco, ricerca e transizione",
+                    "OHZHO, associazione di diritto francese: Greenmind.eco, monitoraggio di brevetti, pubblicazioni e bandi per la transizione dei territori."),
+        "greenmind": ("Greenmind.eco — OHZHO", "Greenmind.eco, l’iniziativa di OHZHO per la ricerca e la transizione ecologica dei territori."),
+        "art": ("Arte — OHZHO", "OHZHO e l’arte: la filosofia Hózhó e il sostegno agli artisti visivi."),
+        "association": ("L’associazione — OHZHO", "Scopo, rami di attività e governance dell’associazione OHZHO."),
+        "mentions": ("Note legali — OHZHO", "Note legali del sito ohzho.org."),
+        "partenaires": ("Area partner — OHZHO", "Documenti condivisi con i partner associati di OHZHO."),
+    },
 }
 
 T = {
     "fr": {
         "skip": "Aller au contenu", "quick": "Accès rapides", "partners": "Espace partenaires", "home": "OHZHO — accueil",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "L’association"), ("partenaires", "Partenaires")],
-        "contact": "Contact", "menu": "Menu", "other": ("EN", "English version"),
+        "contact": "Contact", "menu": "Menu", "selfname": "Version française",
         "credit": "Peinture de &gt;|&lt; Papillon (détail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Recherche et transition : veille des brevets, des publications et des appels à projets.",
@@ -96,7 +106,7 @@ T = {
     "en": {
         "skip": "Skip to content", "quick": "Quick links", "partners": "Partner area", "home": "OHZHO — home",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "The association"), ("partenaires", "Partners")],
-        "contact": "Contact", "menu": "Menu", "other": ("FR", "Version française"),
+        "contact": "Contact", "menu": "Menu", "selfname": "English version",
         "credit": "Painting by &gt;|&lt; Papillon (detail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Research and transition: monitoring patents, publications and calls for projects.",
@@ -125,8 +135,40 @@ T = {
                  "autre": ("Other documents", "")},
         "mois": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     },
+    "it": {
+        "skip": "Vai al contenuto", "quick": "Accesso rapido", "partners": "Area partner", "home": "OHZHO — home",
+        "nav": [("greenmind", "Greenmind.eco"), ("association", "L’associazione"), ("partenaires", "Partner")],
+        "contact": "Contatti", "menu": "Menu", "selfname": "Versione italiana",
+        "credit": "Dipinto di &gt;|&lt; Papillon (dettaglio)",
+        "doors": {
+            "greenmind": ("Greenmind.eco", "Ricerca e transizione: monitoraggio di brevetti, pubblicazioni e bandi.",
+                          [("greenmind#mission", "Missione e valori"), ("greenmind#champs", "Ambiti di ricerca"), ("greenmind#services", "Servizi"), ("greenmind#methode", "Il nostro metodo"), ("greenmind#actions", "Azioni e programmi")]),
+            "association": ("L’associazione", "Un’associazione di diritto francese con due rami: Greenmind.eco e l’arte.",
+                            [("association", "Scopo e governance"), ("art", "Arte e Hózhó"), ("mentions", "Note legali")]),
+            "partenaires": ("Partner", "I resoconti e i documenti di lavoro condivisi con i partner associati.",
+                            [("partenaires", "Accedi ai documenti"), ("association#partenaires", "Diventa partner")]),
+        },
+        "pf": ("Un progetto di ricerca, un territorio, una collaborazione?", "Scriveteci →", "Contatto"),
+        "foot": [("Greenmind.eco", [("greenmind#mission", "Missione e valori"), ("greenmind#services", "Servizi"), ("greenmind#methode", "Il nostro metodo")]),
+                 ("L’associazione", [("association", "Scopo e governance"), ("art", "Arte e Hózhó")]),
+                 ("Partner", [("partenaires", "Documenti condivisi")])],
+        "legal": "OHZHO — associazione senza scopo di lucro ai sensi della legge francese del 1° luglio 1901", "mentions": "Note legali",
+        "p_crumb": "Home", "p_eyebrow": "Partner associati", "p_h1": "Area partner",
+        "p_lead": "I resoconti di attività e i documenti di lavoro condivisi con i partner associati di OHZHO. La maggior parte dei documenti è in francese.",
+        "p_box": ("Accesso tramite email", "I documenti «Google Drive» si aprono con l’indirizzo email che abbiamo autorizzato per voi.", "Ultimo caricamento: "),
+        "p_empty": "Ancora nessun documento. Il primo resoconto di attività comparirà qui.",
+        "p_help": "Una domanda su un documento o un accesso per un collega? Scrivete a",
+        "p_open": "Apri ↗", "p_new": "nuovo", "p_drive": "Google Drive · accesso tramite email",
+        "cats": {"compte-rendu": ("Resoconti di attività", "L’avanzamento del progetto, settimana dopo settimana."),
+                 "planning": ("Calendario e tappe", "Le fasi principali, i risultati attesi e gli appuntamenti."),
+                 "reseau": ("Rete e competenze", "Le strutture, le persone e ciò che ciascuno apporta."),
+                 "finances": ("Bilancio e finanziamenti", "Risorse, spese e piste di finanziamento condivise."),
+                 "conventions": ("Accordi e documenti di lavoro", "Bozze di accordo, note e documenti da rileggere."),
+                 "autre": ("Altri documenti", "")},
+        "mois": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+    },
 }
-CATS = ["compte-rendu", "planning", "reseau", "finances", "conventions", "autre"]
+CATS =["compte-rendu", "planning", "reseau", "finances", "conventions", "autre"]
 
 
 def e(s):
@@ -135,22 +177,21 @@ def e(s):
 
 def date_txt(d, lang):
     m = T[lang]["mois"][d.month - 1]
-    return f"{d.day} {m} {d.year}" if lang == "fr" else f"{m} {d.day}, {d.year}"
+    return f"{m} {d.day}, {d.year}" if lang == "en" else f"{d.day} {m} {d.year}"
 
 
 def gabarit(lang, cle, corps, noindex=False):
     t = T[lang]
-    chemin = PAGES[cle][0 if lang == "fr" else 1]
+    chemin = PAGES[cle][lang]
     p = "../" * chemin.count("/") or "./"
 
     def url(ref):  # "greenmind#vision" -> chemin relatif dans la langue courante
         k, _, ancre = ref.partition("#")
-        return p + PAGES[k][0 if lang == "fr" else 1] + (("#" + ancre) if ancre else "")
+        return p + PAGES[k][lang] + (("#" + ancre) if ancre else "")
 
-    autre = "en" if lang == "fr" else "fr"
-    alt = p + PAGES[cle][0 if autre == "fr" else 1]
+    switch = " · ".join(f"<b>{l.upper()}</b>" if l == lang else f'<a href="{p + PAGES[cle][l]}" hreflang="{l}" lang="{l}" title="{T[l]["selfname"]}">{l.upper()}</a>' for l in LANGS)
     titre, desc = META[lang][cle]
-    porte = PAGES[cle][2]
+    porte = PAGES[cle]["porte"]
     robots = '\n<meta name="robots" content="noindex, nofollow">' if noindex else ""
     cur = ' aria-current="page"'
     gm_ico = f'<img class="nav-ico" src="{p}assets/img/greenmind.png" alt="" width="22" height="22">'
@@ -175,7 +216,7 @@ def gabarit(lang, cle, corps, noindex=False):
     foot = "".join(f'<div><b>{e(h)}</b>' + "".join(f'<a href="{url(r)}">{e(l)}</a>' for r, l in L) + "</div>" for h, L in t["foot"])
     corps = corps.replace("{P}", p).replace("{CONTACT}", CONTACT)
     corps = re.sub(r"\{URL:([a-z]+(?:#[a-z0-9-]+)?)\}", lambda m: url(m[1]), corps)
-    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAINE}/{PAGES[cle][0 if l == "fr" else 1]}">' for l in ("fr", "en"))
+    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAINE}/{PAGES[cle][l]}">' for l in LANGS)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -196,7 +237,7 @@ def gabarit(lang, cle, corps, noindex=False):
   <div class="wrap">
     <a class="lock" href="{url("partenaires")}">{t["partners"]}</a>
     <a href="mailto:{CONTACT}">{CONTACT}</a>
-    <span class="lang"><b>{lang.upper()}</b> · <a href="{alt}" hreflang="{autre}" lang="{autre}" title="{t["other"][1]}">{t["other"][0]}</a></span>
+    <span class="lang">{switch}</span>
   </div>
 </div>
 <header class="site-header" id="top">
@@ -329,21 +370,21 @@ SOURCES = {"accueil": "accueil.html", "greenmind": "greenmind.html", "art": "art
 
 
 def main():
-    for lang in ("fr", "en"):
+    for lang in LANGS:
         for cle, src in SOURCES.items():
-            chemin = PAGES[cle][0 if lang == "fr" else 1]
+            chemin = PAGES[cle][lang]
             ecrire(chemin + "index.html", gabarit(lang, cle, lire(lang, src)))
     docs = documents()
-    for lang in ("fr", "en"):
-        ecrire(PAGES["partenaires"][0 if lang == "fr" else 1] + "index.html", page_partenaires(lang, docs))
+    for lang in LANGS:
+        ecrire(PAGES["partenaires"][lang] + "index.html", page_partenaires(lang, docs))
     # 404 bilingue, chemins absolus (servie à toutes les profondeurs)
     page = gabarit("fr", "accueil", lire("404.html"), noindex=True)
     page = re.sub(r'(href|src)="\./', r'\1="/', page)
     page = re.sub(r"<title>.*?</title>", "<title>Page introuvable — Page not found — OHZHO</title>", page)
     ecrire("404.html", page)
-    plan = "".join(f"<url><loc>{DOMAINE}/{PAGES[k][i]}</loc></url>" for k in SOURCES for i in (0, 1))
+    plan = "".join(f"<url><loc>{DOMAINE}/{PAGES[k][i]}</loc></url>" for k in SOURCES for i in LANGS)
     ecrire("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{plan}</urlset>\n')
-    print(f"Site construit dans docs/ — {len(SOURCES)} pages × 2 langues, espace partenaires : {len(docs)} document(s).")
+    print(f"Site construit dans docs/ — {len(SOURCES)} pages × {len(LANGS)} langues, espace partenaires : {len(docs)} document(s).")
 
 
 if __name__ == "__main__":
