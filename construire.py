@@ -26,7 +26,7 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "4"
+VERSION = "5"
 
 # clé : (chemin fr, chemin en, porte active)
 PAGES = {
@@ -163,8 +163,9 @@ def gabarit(lang, cle, corps, noindex=False):
         lis = "".join(f'<li><a href="{url(r)}">{e(l)}</a></li>' for r, l in links)
         if k == "greenmind":
             logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>'
-        elif k == "association":
-            logo = (f'<a class="door-img" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/papillon-art-vignette.jpg" alt="" width="560" height="233" loading="lazy"></a>'
+        elif k in ("association", "partenaires"):
+            img = "papillon-art-vignette.jpg" if k == "association" else "papillon-partenaires-vignette.jpg"
+            logo = (f'<a class="door-img" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/{img}" alt="" width="560" height="233" loading="lazy"></a>'
                     f'<p class="door-credit">{t["credit"]}</p>')
         else:
             logo = ""
