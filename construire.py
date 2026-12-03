@@ -26,7 +26,7 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "3"
+VERSION = "4"
 
 # clé : (chemin fr, chemin en, porte active)
 PAGES = {
@@ -64,6 +64,7 @@ T = {
         "skip": "Aller au contenu", "partners": "Espace partenaires", "home": "OHZHO — accueil",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "L’association"), ("partenaires", "Partenaires")],
         "contact": "Contact", "menu": "Menu", "other": ("EN", "English version"),
+        "credit": "Peinture de &gt;|&lt; Papillon (détail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Recherche et transition : veille des brevets, des publications et des appels à projets.",
                           [("greenmind#mission", "Mission et valeurs"), ("greenmind#champs", "Champs de recherche"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode"), ("greenmind#actions", "Actions et programmes")]),
@@ -96,6 +97,7 @@ T = {
         "skip": "Skip to content", "partners": "Partner area", "home": "OHZHO — home",
         "nav": [("greenmind", "Greenmind.eco"), ("association", "The association"), ("partenaires", "Partners")],
         "contact": "Contact", "menu": "Menu", "other": ("FR", "Version française"),
+        "credit": "Painting by &gt;|&lt; Papillon (detail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Research and transition: monitoring patents, publications and calls for projects.",
                           [("greenmind#mission", "Mission and values"), ("greenmind#champs", "Research fields"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method"), ("greenmind#actions", "Actions and programmes")]),
@@ -159,7 +161,13 @@ def gabarit(lang, cle, corps, noindex=False):
     for n, (k, _) in enumerate(t["nav"], 1):
         h, d, links = t["doors"][k]
         lis = "".join(f'<li><a href="{url(r)}">{e(l)}</a></li>' for r, l in links)
-        logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>' if k == "greenmind" else ""
+        if k == "greenmind":
+            logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>'
+        elif k == "association":
+            logo = (f'<a class="door-img" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/papillon-art-vignette.jpg" alt="" width="560" height="233" loading="lazy"></a>'
+                    f'<p class="door-credit">{t["credit"]}</p>')
+        else:
+            logo = ""
         doors += (f'<section class="door" data-door="{k}">{logo}<p class="door-num">0{n}</p>'
                   f'<h2 class="door-title"><a href="{url(k)}">{e(h)} <span aria-hidden="true">→</span></a></h2>'
                   f'<p class="door-desc">{e(d)}</p><ul>{lis}</ul></section>')

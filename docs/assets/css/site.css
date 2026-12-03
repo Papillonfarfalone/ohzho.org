@@ -300,3 +300,5 @@ figcaption{font-size:13px;color:var(--on-ink-muted)}
 .programs ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .programs b{color:var(--ink)}
 @media (max-width:860px){.gm-title{flex-direction:column;align-items:flex-start;gap:12px}.gm-title img{width:64px}.door-logo{display:none}}
+.door-credit{font-size:11px;color:var(--muted);margin-top:-4px}
+.door-img img{object-position:50% 50%}
