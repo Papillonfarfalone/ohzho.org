@@ -26,7 +26,7 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "8"
+VERSION = "9"
 
 LANGS = ("fr", "en", "it")
 # clé : chemins par langue et porte active du menu
@@ -79,6 +79,7 @@ T = {
         "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Restructuring"), ("association", "L’association"), ("partenaires", "Partenaires")],
         "contact": "Contact", "menu": "Menu", "selfname": "Version française",
         "credit": "Peinture de &gt;|&lt; Papillon (détail)",
+        "credit_assoc": "&gt;|&lt; Papillon, « J’arrive où je suis étranger », 2019 (détail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Recherche et transition : veille des brevets, des publications et des appels à projets.",
                           [("greenmind#mission", "Mission et valeurs"), ("greenmind#champs", "Champs de recherche"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode"), ("greenmind#actions", "Actions et programmes")]),
@@ -115,6 +116,7 @@ T = {
         "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Restructuring"), ("association", "The association"), ("partenaires", "Partners")],
         "contact": "Contact", "menu": "Menu", "selfname": "English version",
         "credit": "Painting by &gt;|&lt; Papillon (detail)",
+        "credit_assoc": "&gt;|&lt; Papillon, <i>J’arrive où je suis étranger</i>, 2019 (detail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Research and transition: monitoring patents, publications and calls for projects.",
                           [("greenmind#mission", "Mission and values"), ("greenmind#champs", "Research fields"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method"), ("greenmind#actions", "Actions and programmes")]),
@@ -150,6 +152,7 @@ T = {
         "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Ristrutturazione"), ("association", "L’associazione"), ("partenaires", "Partner")],
         "contact": "Contatti", "menu": "Menu", "selfname": "Versione italiana",
         "credit": "Dipinto di &gt;|&lt; Papillon (dettaglio)",
+        "credit_assoc": "&gt;|&lt; Papillon, « J’arrive où je suis étranger », 2019 (dettaglio)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Ricerca e transizione: monitoraggio di brevetti, pubblicazioni e bandi.",
                           [("greenmind#mission", "Missione e valori"), ("greenmind#champs", "Ambiti di ricerca"), ("greenmind#services", "Servizi"), ("greenmind#methode", "Il nostro metodo"), ("greenmind#actions", "Azioni e programmi")]),
@@ -219,8 +222,9 @@ def gabarit(lang, cle, corps, noindex=False):
             logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>'
         elif k in ("restructuring", "association", "partenaires"):
             img = "papillon-" + k + "-vignette.jpg"
+            credit = t["credit_assoc"] if k == "association" else t["credit"]
             logo = (f'<a class="door-img" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/{img}" alt="" width="560" height="233" loading="lazy"></a>'
-                    f'<p class="door-credit">{t["credit"]}</p>')
+                    f'<p class="door-credit">{credit}</p>')
         else:
             logo = ""
         doors += (f'<section class="door" data-door="{k}">{logo}<p class="door-num">0{n}</p>'
