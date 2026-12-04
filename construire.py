@@ -26,7 +26,7 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "7"
+VERSION = "8"
 
 LANGS = ("fr", "en", "it")
 # clé : chemins par langue et porte active du menu
@@ -217,8 +217,8 @@ def gabarit(lang, cle, corps, noindex=False):
         lis = "".join(f'<li><a href="{url(r)}">{e(l)}</a></li>' for r, l in links)
         if k == "greenmind":
             logo = f'<a class="door-logo" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/greenmind.png" alt="" width="72" height="71"></a>'
-        elif k in ("association", "partenaires"):
-            img = "papillon-art-vignette.jpg" if k == "association" else "papillon-partenaires-vignette.jpg"
+        elif k in ("restructuring", "association", "partenaires"):
+            img = "papillon-" + k + "-vignette.jpg"
             logo = (f'<a class="door-img" href="{url(k)}" tabindex="-1" aria-hidden="true"><img src="{p}assets/img/{img}" alt="" width="560" height="233" loading="lazy"></a>'
                     f'<p class="door-credit">{t["credit"]}</p>')
         else:
