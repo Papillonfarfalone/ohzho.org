@@ -26,13 +26,14 @@ DOCS = os.path.join(SITE, "partenaires", "documents")
 CSV = os.path.join(SOURCE, "documents-partenaires.csv")
 DOMAINE = "https://www.ohzho.org"
 CONTACT = "contact@ohzho.org"
-VERSION = "6"
+VERSION = "7"
 
 LANGS = ("fr", "en", "it")
 # clé : chemins par langue et porte active du menu
 PAGES = {
     "accueil": {"fr": "", "en": "en/", "it": "it/", "porte": None},
     "greenmind": {"fr": "greenmind/", "en": "en/greenmind/", "it": "it/greenmind/", "porte": "greenmind"},
+    "restructuring": {"fr": "restructuring/", "en": "en/restructuring/", "it": "it/ristrutturazione/", "porte": "restructuring"},
     "art": {"fr": "art/", "en": "en/art/", "it": "it/arte/", "porte": "association"},
     "association": {"fr": "association/", "en": "en/association/", "it": "it/associazione/", "porte": "association"},
     "mentions": {"fr": "mentions-legales/", "en": "en/legal-notice/", "it": "it/note-legali/", "porte": "association"},
@@ -44,6 +45,7 @@ META = {
         "accueil": ("OHZHO — Greenmind.eco, recherche et transition",
                     "OHZHO, association loi 1901 : Greenmind.eco, veille des brevets, des publications et des appels à projets au service de la transition des territoires."),
         "greenmind": ("Greenmind.eco — OHZHO", "Greenmind.eco, l’initiative d’OHZHO pour la recherche et la transition écologique des territoires."),
+        "restructuring": ("Restructuring associatif — OHZHO", "Associations en difficulté : diagnostic, financements, négociation, en s’appuyant d’abord sur les dispositifs publics et les financeurs solidaires."),
         "art": ("Art — OHZHO", "OHZHO et l’art : la philosophie Hózhó et l’accompagnement d’artistes plasticiens."),
         "association": ("L’association — OHZHO", "Objet, branches d’activité et gouvernance de l’association OHZHO."),
         "mentions": ("Mentions légales — OHZHO", "Mentions légales du site ohzho.org."),
@@ -53,6 +55,7 @@ META = {
         "accueil": ("OHZHO — Greenmind.eco, research and transition",
                     "OHZHO, a French non-profit association: Greenmind.eco, monitoring of patents, publications and calls for projects for the transition of territories."),
         "greenmind": ("Greenmind.eco — OHZHO", "Greenmind.eco, OHZHO’s initiative for research and the ecological transition of territories."),
+        "restructuring": ("Non-profit restructuring — OHZHO", "Non-profits in difficulty: diagnosis, funding, negotiation, drawing first on public support schemes and solidarity funders."),
         "art": ("Art — OHZHO", "OHZHO and art: the Hózhó philosophy and support for visual artists."),
         "association": ("The association — OHZHO", "Purpose, branches and governance of the OHZHO association."),
         "mentions": ("Legal notice — OHZHO", "Legal notice of the ohzho.org website."),
@@ -62,6 +65,7 @@ META = {
         "accueil": ("OHZHO — Greenmind.eco, ricerca e transizione",
                     "OHZHO, associazione di diritto francese: Greenmind.eco, monitoraggio di brevetti, pubblicazioni e bandi per la transizione dei territori."),
         "greenmind": ("Greenmind.eco — OHZHO", "Greenmind.eco, l’iniziativa di OHZHO per la ricerca e la transizione ecologica dei territori."),
+        "restructuring": ("Ristrutturazione associativa — OHZHO", "Associazioni in difficoltà: diagnosi, finanziamenti, negoziazione, appoggiandosi prima ai dispositivi pubblici e ai finanziatori solidali."),
         "art": ("Arte — OHZHO", "OHZHO e l’arte: la filosofia Hózhó e il sostegno agli artisti visivi."),
         "association": ("L’associazione — OHZHO", "Scopo, rami di attività e governance dell’associazione OHZHO."),
         "mentions": ("Note legali — OHZHO", "Note legali del sito ohzho.org."),
@@ -72,12 +76,14 @@ META = {
 T = {
     "fr": {
         "skip": "Aller au contenu", "quick": "Accès rapides", "partners": "Espace partenaires", "home": "OHZHO — accueil",
-        "nav": [("greenmind", "Greenmind.eco"), ("association", "L’association"), ("partenaires", "Partenaires")],
+        "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Restructuring"), ("association", "L’association"), ("partenaires", "Partenaires")],
         "contact": "Contact", "menu": "Menu", "selfname": "Version française",
         "credit": "Peinture de &gt;|&lt; Papillon (détail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Recherche et transition : veille des brevets, des publications et des appels à projets.",
                           [("greenmind#mission", "Mission et valeurs"), ("greenmind#champs", "Champs de recherche"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode"), ("greenmind#actions", "Actions et programmes")]),
+            "restructuring": ("Restructuring associatif", "Associations en difficulté : nous les relions d’abord aux dispositifs publics et aux financeurs solidaires, puis aux experts.",
+                              [("restructuring#ecosysteme", "Un écosystème à mobiliser"), ("restructuring#offre", "Notre offre"), ("restructuring#voies", "Amiable ou judiciaire"), ("restructuring#methode", "Notre méthode")]),
             "association": ("L’association", "Une association loi 1901, deux branches : Greenmind.eco et l’art.",
                             [("association", "Objet et gouvernance"), ("art", "Art et Hózhó"), ("mentions", "Mentions légales")]),
             "partenaires": ("Partenaires", "Les comptes rendus et documents partagés avec les partenaires associés.",
@@ -85,6 +91,7 @@ T = {
         },
         "pf": ("Un projet de recherche, un territoire, un partenariat ?", "Nous écrire →", "Prise%20de%20contact"),
         "foot": [("Greenmind.eco", [("greenmind#mission", "Mission et valeurs"), ("greenmind#services", "Services"), ("greenmind#methode", "Notre méthode")]),
+                 ("Restructuring", [("restructuring", "Associations en difficulté"), ("restructuring#ecosysteme", "Dispositifs et financeurs")]),
                  ("L’association", [("association", "Objet et gouvernance"), ("art", "Art et Hózhó")]),
                  ("Partenaires", [("partenaires", "Documents partagés")])],
         "legal": "OHZHO — association régie par la loi du 1er juillet 1901", "mentions": "Mentions légales",
@@ -105,12 +112,14 @@ T = {
     },
     "en": {
         "skip": "Skip to content", "quick": "Quick links", "partners": "Partner area", "home": "OHZHO — home",
-        "nav": [("greenmind", "Greenmind.eco"), ("association", "The association"), ("partenaires", "Partners")],
+        "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Restructuring"), ("association", "The association"), ("partenaires", "Partners")],
         "contact": "Contact", "menu": "Menu", "selfname": "English version",
         "credit": "Painting by &gt;|&lt; Papillon (detail)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Research and transition: monitoring patents, publications and calls for projects.",
                           [("greenmind#mission", "Mission and values"), ("greenmind#champs", "Research fields"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method"), ("greenmind#actions", "Actions and programmes")]),
+            "restructuring": ("Non-profit restructuring", "Non-profits in difficulty: we connect them first to public schemes and solidarity funders, then to experts.",
+                              [("restructuring#ecosysteme", "An ecosystem to draw on"), ("restructuring#offre", "What we do"), ("restructuring#voies", "Out of court or in court"), ("restructuring#methode", "Our method")]),
             "association": ("The association", "A French non-profit association with two branches: Greenmind.eco and art.",
                             [("association", "Purpose and governance"), ("art", "Art and Hózhó"), ("mentions", "Legal notice")]),
             "partenaires": ("Partners", "Reports and working documents shared with associated partners.",
@@ -118,6 +127,7 @@ T = {
         },
         "pf": ("A research project, a territory, a partnership?", "Write to us →", "Contact"),
         "foot": [("Greenmind.eco", [("greenmind#mission", "Mission and values"), ("greenmind#services", "Services"), ("greenmind#methode", "Our method")]),
+                 ("Restructuring", [("restructuring", "Non-profits in difficulty"), ("restructuring#ecosysteme", "Schemes and funders")]),
                  ("The association", [("association", "Purpose and governance"), ("art", "Art and Hózhó")]),
                  ("Partners", [("partenaires", "Shared documents")])],
         "legal": "OHZHO — non-profit association under the French law of 1 July 1901", "mentions": "Legal notice",
@@ -137,12 +147,14 @@ T = {
     },
     "it": {
         "skip": "Vai al contenuto", "quick": "Accesso rapido", "partners": "Area partner", "home": "OHZHO — home",
-        "nav": [("greenmind", "Greenmind.eco"), ("association", "L’associazione"), ("partenaires", "Partner")],
+        "nav": [("greenmind", "Greenmind.eco"), ("restructuring", "Ristrutturazione"), ("association", "L’associazione"), ("partenaires", "Partner")],
         "contact": "Contatti", "menu": "Menu", "selfname": "Versione italiana",
         "credit": "Dipinto di &gt;|&lt; Papillon (dettaglio)",
         "doors": {
             "greenmind": ("Greenmind.eco", "Ricerca e transizione: monitoraggio di brevetti, pubblicazioni e bandi.",
                           [("greenmind#mission", "Missione e valori"), ("greenmind#champs", "Ambiti di ricerca"), ("greenmind#services", "Servizi"), ("greenmind#methode", "Il nostro metodo"), ("greenmind#actions", "Azioni e programmi")]),
+            "restructuring": ("Ristrutturazione associativa", "Associazioni in difficoltà: le colleghiamo prima ai dispositivi pubblici e ai finanziatori solidali, poi agli esperti.",
+                              [("restructuring#ecosysteme", "Un ecosistema da attivare"), ("restructuring#offre", "La nostra offerta"), ("restructuring#voies", "Via stragiudiziale o giudiziale"), ("restructuring#methode", "Il nostro metodo")]),
             "association": ("L’associazione", "Un’associazione di diritto francese con due rami: Greenmind.eco e l’arte.",
                             [("association", "Scopo e governance"), ("art", "Arte e Hózhó"), ("mentions", "Note legali")]),
             "partenaires": ("Partner", "I resoconti e i documenti di lavoro condivisi con i partner associati.",
@@ -150,6 +162,7 @@ T = {
         },
         "pf": ("Un progetto di ricerca, un territorio, una collaborazione?", "Scriveteci →", "Contatto"),
         "foot": [("Greenmind.eco", [("greenmind#mission", "Missione e valori"), ("greenmind#services", "Servizi"), ("greenmind#methode", "Il nostro metodo")]),
+                 ("Ristrutturazione", [("restructuring", "Associazioni in difficoltà"), ("restructuring#ecosysteme", "Dispositivi e finanziatori")]),
                  ("L’associazione", [("association", "Scopo e governance"), ("art", "Arte e Hózhó")]),
                  ("Partner", [("partenaires", "Documenti condivisi")])],
         "legal": "OHZHO — associazione senza scopo di lucro ai sensi della legge francese del 1° luglio 1901", "mentions": "Note legali",
@@ -365,7 +378,7 @@ def page_partenaires(lang, docs):
     return gabarit(lang, "partenaires", corps, noindex=True)
 
 
-SOURCES = {"accueil": "accueil.html", "greenmind": "greenmind.html", "art": "art.html",
+SOURCES = {"accueil": "accueil.html", "greenmind": "greenmind.html", "restructuring": "restructuring.html", "art": "art.html",
            "association": "association.html", "mentions": "mentions-legales.html"}
 
 

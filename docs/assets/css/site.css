@@ -53,7 +53,7 @@ p{margin:0}
 .menu-toggle{display:none}
 .portes{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:0 24px 48px rgba(22,24,29,.12)}
 .portes[hidden]{display:none}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:32px;padding-bottom:32px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:32px;padding-bottom:32px}
 .door{display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--rule);padding-top:20px;transition:border-color .2s}
 .door.is-active,.door:hover{border-top-color:var(--ink)}
 .door-img{display:block;overflow:hidden;background:var(--ink)}
@@ -308,3 +308,13 @@ figcaption{font-size:13px;color:var(--on-ink-muted)}
 .art-fig img{max-width:100%;width:100%;box-shadow:0 18px 40px rgba(22,24,29,.18)}
 .art-fig figcaption{color:var(--muted);text-align:left}
 @media (max-width:860px){.art-split{grid-template-columns:1fr;gap:40px}}
+/* Restructuring : les trois cercles */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tier{background:#fff;border-top:3px solid var(--accent);padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.tier .num{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.tier h3{font-size:22px;line-height:1.25}
+.tier>p{color:var(--muted);font-size:15px}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:10px;font-size:15px;line-height:1.55}
+.tier b{color:var(--ink)}
+.rs-teaser{border-top:1px solid var(--rule)}
+@media (max-width:1100px){.tiers{grid-template-columns:1fr}.doors{grid-template-columns:repeat(2,1fr)}}
